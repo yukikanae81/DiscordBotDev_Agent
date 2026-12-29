@@ -1,0 +1,59 @@
+{
+  "profile_id": "discord_py",
+  "display_name": "Discord Bot (discord.py / Python)",
+  "language": "python",
+  "min_python_version": "3.9",
+  "architecture": {
+    "core_dir": "src/core",
+    "adapter_dir": "src/adapters",
+    "tests_dir": "tests",
+    "rule": "Core層は外部通信（discord.py / ネットワーク / ファイルI/O）に一切依存しない純粋ロジックとする。Discord API 呼び出し・レート制限・タイムアウト・再接続・権限チェックは Adapter 層に閉じ込める。"
+  },
+  "scope_constraints": [
+    "通常の Discord Bot (discord.py) 公開 API のみで実現可能な範囲（テキスト、Embed、Slash コマンド、ボタン、メッセージ編集等）を対象とする。",
+    "他参加者の画面共有ウィンドウ上への半透明オーバーレイ描画など、Discord 公開 API で不可能な要件は『制約・スコープ外（将来課題）』として明示し、代替 UX を提示する。"
+  ],
+  "forbidden_ambiguous_terms": [
+    "適切に",
+    "適切な",
+    "高速に",
+    "高速な",
+    "速やかに",
+    "必要に応じて",
+    "柔軟に",
+    "柔軟な",
+    "十分に",
+    "十分な",
+    "なるべく",
+    "なるべく早く",
+    "適宜",
+    "いい感じ",
+    "等",
+    "など適宜",
+    "なるべく少なく"
+  ],
+  "required_exception_checklist": [
+    "Discord API エラー（HTTPException / 5xx / 4xx）",
+    "タイムアウト / 応答遅延",
+    "レート制限（429 Too Many Requests）とリトライ上限",
+    "通信断 / 再接続時の状態整合性",
+    "権限不足（メッセージ送信・編集・Slash コマンド実行権限）",
+    "不正入力・型不正・範囲外（最小値未満・最大値超過・境界値）",
+    "文字数・Embed フィールド数等の Discord 上限",
+    "複数ユーザーからの同時操作（競合）",
+    "Bot 再起動時の状態保持または初期化方針（フェールセーフ）"
+  ],
+  "tool_commands": {
+    "lint": ["ruff", "check", "src", "tests"],
+    "format_check": ["ruff", "format", "--check", "src", "tests"],
+    "typecheck": ["mypy", "src"],
+    "test": ["pytest", "--cov=src", "--cov-report=json:evidence/coverage.json", "--cov-report=term-missing"]
+  },
+  "coding_standards": [
+    "from __future__ import annotations を先頭に記述し、Python 3.9 互換を保つこと。",
+    "すべての公開関数・メソッド・データクラスに型ヒントを付与すること。",
+    "Core 層は discord を import してはならない。",
+    "例外を握りつぶす bare except / except Exception: pass を禁止する。",
+    "状態変更には不変条件チェック（範囲制限・参加者存在確認など）を組み込むこと。"
+  ]
+}

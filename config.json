@@ -1,0 +1,24 @@
+{
+  "backend": "agy",
+  "profile": "discord_py",
+  "max_retry": 2,
+  "timeout_sec": 180,
+  "target_project_dir": "target_project",
+  "stage_models": {
+    "sys_creator": { "model": null, "effort": null },
+    "sys_reviewer": { "model": null, "effort": null },
+    "srs_creator": { "model": null, "effort": null },
+    "srs_reviewer": { "model": null, "effort": null },
+    "test_spec_creator": { "model": null, "effort": null },
+    "test_spec_reviewer": { "model": null, "effort": null },
+    "coder": { "model": null, "effort": null },
+    "code_reviewer": { "model": null, "effort": null },
+    "test_coder": { "model": null, "effort": null },
+    "test_result_reviewer": { "model": null, "effort": null }
+  },
+  "hitl": {
+    "mode": "stop_and_resume",
+    "required_approval_stages": ["sys_req", "sw_req"],
+    "optional_approval_stages": ["test_spec"]
+  }
+}

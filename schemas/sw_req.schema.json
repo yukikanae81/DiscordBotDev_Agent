@@ -1,0 +1,127 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "sw_req.schema.json",
+  "title": "Software Requirements Specification (with lightweight Core/Adapter boundary for MVP)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "document_type",
+    "version",
+    "architecture_boundary",
+    "requirements",
+    "data_definitions"
+  ],
+  "properties": {
+    "document_type": { "const": "sw_req" },
+    "version": { "type": "string", "minLength": 1 },
+    "architecture_boundary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["core_modules", "adapter_modules", "dependency_rule"],
+      "properties": {
+        "dependency_rule": { "type": "string", "minLength": 1 },
+        "core_modules": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["name", "path", "responsibility", "public_interfaces"],
+            "properties": {
+              "name": { "type": "string", "minLength": 1 },
+              "path": { "type": "string", "minLength": 1 },
+              "responsibility": { "type": "string", "minLength": 1 },
+              "public_interfaces": {
+                "type": "array",
+                "minItems": 1,
+                "items": { "type": "string", "minLength": 1 }
+              }
+            }
+          }
+        },
+        "adapter_modules": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["name", "path", "responsibility", "public_interfaces"],
+            "properties": {
+              "name": { "type": "string", "minLength": 1 },
+              "path": { "type": "string", "minLength": 1 },
+              "responsibility": { "type": "string", "minLength": 1 },
+              "public_interfaces": {
+                "type": "array",
+                "minItems": 1,
+                "items": { "type": "string", "minLength": 1 }
+              }
+            }
+          }
+        }
+      }
+    },
+    "requirements": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "status",
+          "title",
+          "layer",
+          "category",
+          "parent_ids",
+          "statement",
+          "inputs",
+          "outputs",
+          "error_behavior",
+          "constraints"
+        ],
+        "properties": {
+          "id": { "type": "string", "pattern": "^SRS-[0-9]{3,}$" },
+          "status": { "type": "string", "enum": ["active", "deprecated"] },
+          "title": { "type": "string", "minLength": 1 },
+          "layer": { "type": "string", "enum": ["core", "adapter", "cross_cutting"] },
+          "category": {
+            "type": "string",
+            "enum": ["functional", "non_functional", "error_handling", "state_transition", "interface"]
+          },
+          "parent_ids": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "type": "string", "pattern": "^SYS-[0-9]{3,}$" }
+          },
+          "statement": { "type": "string", "minLength": 1 },
+          "inputs": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "outputs": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "error_behavior": { "type": "string", "minLength": 1 },
+          "constraints": {
+            "type": "array",
+            "items": { "type": "string" }
+          }
+        }
+      }
+    },
+    "data_definitions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "type_spec", "range_or_rule"],
+        "properties": {
+          "name": { "type": "string", "minLength": 1 },
+          "type_spec": { "type": "string", "minLength": 1 },
+          "range_or_rule": { "type": "string", "minLength": 1 }
+        }
+      }
+    }
+  }
+}

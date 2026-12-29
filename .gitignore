@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+env/
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+htmlcov/
+.coverage
+*.egg-info/
+dist/
+build/
+
+# Secrets / local env
+.env
+.env.local
+*.key
+*.pem
+
+# Separate git repository for generated target project
+/target_project/
+
+# OS / Editor
+.DS_Store
+.vscode/
+.idea/
