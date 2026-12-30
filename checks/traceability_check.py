@@ -87,6 +87,44 @@ def check_srs_traceability(sys_req: dict[str, Any], sw_req: dict[str, Any]) -> C
         if item.get("status") == "active" and sys_id not in covered_syss:
             errors.append(f"SYS {sys_id}: orphan (no active SRS traces to it)")
 
+    boundary = sw_req.get("architecture_boundary")
+    if isinstance(boundary, dict):
+        core_mods = {m["name"] for m in boundary.get("core_modules", []) if "name" in m}
+        adapter_mods = {m["name"] for m in boundary.get("adapter_modules", []) if "name" in m}
+        all_mods = core_mods | adapter_mods
+        used_mods: set[str] = set()
+
+        for srs_id, item in srss.items():
+            if item.get("status") != "active":
+                continue
+            mod_names = item.get("module_names", [])
+            layer = item.get("layer")
+            if not mod_names:
+                errors.append(f"SRS {srs_id}: missing module_names")
+                continue
+            for mname in mod_names:
+                if mname not in all_mods:
+                    errors.append(
+                        f"SRS {srs_id}: unknown module_name {mname!r} "
+                        "(not found in architecture_boundary)"
+                    )
+                    continue
+                used_mods.add(mname)
+                if layer == "core" and mname not in core_mods:
+                    errors.append(
+                        f"SRS {srs_id}: layer is 'core' but module {mname!r} is not in core_modules"
+                    )
+                elif layer == "adapter" and mname not in adapter_mods:
+                    errors.append(
+                        f"SRS {srs_id}: layer is 'adapter' but module {mname!r} "
+                        "is not in adapter_modules"
+                    )
+
+        for mname in sorted(all_mods - used_mods):
+            warnings.append(
+                f"Module {mname!r}: defined in architecture_boundary but not assigned to any active SRS"
+            )
+
     return CheckResult(
         name="traceability:sys_srs",
         passed=len(errors) == 0,

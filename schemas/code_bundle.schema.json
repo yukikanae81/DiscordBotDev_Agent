@@ -6,17 +6,29 @@
   "additionalProperties": false,
   "required": ["summary", "files"],
   "properties": {
-    "summary": { "type": "string", "minLength": 1 },
+    "summary": {
+      "type": "string",
+      "minLength": 1,
+      "description": "生成・修正したファイル内容の要約"
+    },
     "files": {
       "type": "array",
       "minItems": 1,
+      "description": "出力対象ファイルの一覧",
       "items": {
         "type": "object",
         "additionalProperties": false,
         "required": ["path", "content"],
         "properties": {
-          "path": { "type": "string", "minLength": 1 },
-          "content": { "type": "string" }
+          "path": {
+            "type": "string",
+            "minLength": 1,
+            "description": "target_project/からの相対パス（../や絶対パスは禁止）"
+          },
+          "content": {
+            "type": "string",
+            "description": "対象ファイルのソースコード全文（空ファイルの場合は空文字）"
+          }
         }
       }
     }

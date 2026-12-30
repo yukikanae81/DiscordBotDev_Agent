@@ -6,11 +6,19 @@
   "additionalProperties": false,
   "required": ["document_type", "version", "test_cases"],
   "properties": {
-    "document_type": { "const": "test_spec" },
-    "version": { "type": "string", "minLength": 1 },
+    "document_type": {
+      "const": "test_spec",
+      "description": "成果物種別の固定識別子（test_spec）"
+    },
+    "version": {
+      "type": "string",
+      "minLength": 1,
+      "description": "成果物のバージョン文字列（例: 0.1.0）"
+    },
     "test_cases": {
       "type": "array",
       "minItems": 1,
+      "description": "実装コード非参照で作成したテストケース（TC）の一覧",
       "items": {
         "type": "object",
         "additionalProperties": false,
@@ -27,30 +35,58 @@
           "automation_type"
         ],
         "properties": {
-          "id": { "type": "string", "pattern": "^TC-[0-9]{3,}$" },
-          "status": { "type": "string", "enum": ["active", "deprecated"] },
-          "title": { "type": "string", "minLength": 1 },
-          "level": { "type": "string", "enum": ["unit_sil", "integration_mock", "system_hil"] },
+          "id": {
+            "type": "string",
+            "pattern": "^TC-[0-9]{3,}$",
+            "description": "テストケースID（Append-only、例: TC-001）"
+          },
+          "status": {
+            "type": "string",
+            "enum": ["active", "deprecated"],
+            "description": "テストケースの状態（active:有効 / deprecated:廃止）"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "description": "検証内容が分かる短いタイトル"
+          },
+          "level": {
+            "type": "string",
+            "enum": ["unit_sil", "integration_mock", "system_hil"],
+            "description": "テストレベル（unit_sil:単体SIL / integration_mock:モック結合 / system_hil:実機HIL）"
+          },
           "perspective": {
             "type": "string",
-            "enum": ["normal", "abnormal", "boundary", "non_functional", "concurrency", "permission"]
+            "enum": ["normal", "abnormal", "boundary", "non_functional", "concurrency", "permission"],
+            "description": "テスト観点区分"
           },
           "target_ids": {
             "type": "array",
             "minItems": 1,
+            "description": "検証対象のSRS ID一覧",
             "items": { "type": "string", "pattern": "^SRS-[0-9]{3,}$" }
           },
           "preconditions": {
             "type": "array",
+            "description": "テスト実行前の前提状態・準備条件一覧",
             "items": { "type": "string" }
           },
           "steps": {
             "type": "array",
             "minItems": 1,
+            "description": "テスト実行手順の配列",
             "items": { "type": "string", "minLength": 1 }
           },
-          "expected_result": { "type": "string", "minLength": 1 },
-          "automation_type": { "type": "string", "enum": ["automated", "manual_hil"] }
+          "expected_result": {
+            "type": "string",
+            "minLength": 1,
+            "description": "合否判定が可能な期待結果"
+          },
+          "automation_type": {
+            "type": "string",
+            "enum": ["automated", "manual_hil"],
+            "description": "実施方式（automated:自動テスト / manual_hil:手動実機確認）"
+          }
         }
       }
     }

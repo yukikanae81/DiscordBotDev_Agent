@@ -75,6 +75,7 @@ class ChecksSelfTest(unittest.TestCase):
                     "status": "active",
                     "title": "初期ライフ値40の設定",
                     "layer": "core",
+                    "module_names": ["life_counter"],
                     "category": "functional",
                     "parent_ids": ["SYS-001"],
                     "statement": "create_game()は各参加者の初期ライフ値を40で初期化する。",
@@ -156,6 +157,25 @@ class ChecksSelfTest(unittest.TestCase):
         self.assertFalse(res.passed)
         self.assertTrue(any("dangling parent_id SYS-999" in e for e in res.errors))
         self.assertTrue(any("SYS SYS-001: orphan" in e for e in res.errors))
+
+    def test_srs_module_names_check(self) -> None:
+        bad_sw_req = {
+            "architecture_boundary": self.sw_req["architecture_boundary"],
+            "requirements": [
+                {
+                    "id": "SRS-001",
+                    "status": "active",
+                    "layer": "core",
+                    "module_names": ["discord_bot", "ghost_module"],
+                    "parent_ids": ["SYS-001"],
+                }
+            ],
+        }
+        res = check_srs_traceability(self.sys_req, bad_sw_req)
+        self.assertFalse(res.passed)
+        self.assertTrue(any("unknown module_name 'ghost_module'" in e for e in res.errors))
+        self.assertTrue(any("not in core_modules" in e for e in res.errors))
+        self.assertTrue(any("Module 'life_counter'" in w for w in res.warnings))
 
     def test_ambiguity_check(self) -> None:
         noisy = {

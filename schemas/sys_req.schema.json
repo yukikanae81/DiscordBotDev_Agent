@@ -14,27 +14,55 @@
     "open_questions"
   ],
   "properties": {
-    "document_type": { "const": "sys_req" },
-    "version": { "type": "string", "minLength": 1 },
+    "document_type": {
+      "const": "sys_req",
+      "description": "成果物種別の固定識別子（sys_req）"
+    },
+    "version": {
+      "type": "string",
+      "minLength": 1,
+      "description": "成果物のバージョン文字列（例: 0.1.0）"
+    },
     "stakeholder_requirements": {
       "type": "array",
       "minItems": 1,
+      "description": "要求仕様から抽出したステークホルダー要求（STK）の一覧",
       "items": {
         "type": "object",
         "additionalProperties": false,
         "required": ["id", "status", "category", "statement"],
         "properties": {
-          "id": { "type": "string", "pattern": "^STK-[0-9]{3,}$" },
-          "status": { "type": "string", "enum": ["active", "deprecated"] },
-          "category": { "type": "string", "minLength": 1 },
-          "statement": { "type": "string", "minLength": 1 },
-          "note": { "type": "string" }
+          "id": {
+            "type": "string",
+            "pattern": "^STK-[0-9]{3,}$",
+            "description": "ステークホルダー要求ID（Append-only、例: STK-001）"
+          },
+          "status": {
+            "type": "string",
+            "enum": ["active", "deprecated"],
+            "description": "要求の状態（active:有効 / deprecated:廃止）"
+          },
+          "category": {
+            "type": "string",
+            "minLength": 1,
+            "description": "要求の分類名（例: life_counter, display）"
+          },
+          "statement": {
+            "type": "string",
+            "minLength": 1,
+            "description": "元の要求仕様を忠実に表す要求文"
+          },
+          "note": {
+            "type": "string",
+            "description": "補足メモ（任意）"
+          }
         }
       }
     },
     "requirements": {
       "type": "array",
       "minItems": 1,
+      "description": "STKを検証可能な形に具体化したシステム要件（SYS）の一覧",
       "items": {
         "type": "object",
         "additionalProperties": false,
@@ -50,35 +78,63 @@
           "verification_method"
         ],
         "properties": {
-          "id": { "type": "string", "pattern": "^SYS-[0-9]{3,}$" },
-          "status": { "type": "string", "enum": ["active", "deprecated"] },
-          "title": { "type": "string", "minLength": 1 },
+          "id": {
+            "type": "string",
+            "pattern": "^SYS-[0-9]{3,}$",
+            "description": "システム要件ID（Append-only、例: SYS-001）"
+          },
+          "status": {
+            "type": "string",
+            "enum": ["active", "deprecated"],
+            "description": "要件の状態（active:有効 / deprecated:廃止）"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "description": "要件の短いタイトル"
+          },
           "category": {
             "type": "string",
-            "enum": ["functional", "non_functional", "error_handling", "constraint", "interface"]
+            "enum": ["functional", "non_functional", "error_handling", "constraint", "interface"],
+            "description": "要件区分"
           },
-          "priority": { "type": "string", "enum": ["must", "should", "could"] },
+          "priority": {
+            "type": "string",
+            "enum": ["must", "should", "could"],
+            "description": "優先度（must:必須 / should:推奨 / could:任意）"
+          },
           "source_ids": {
             "type": "array",
             "minItems": 1,
+            "description": "導出元のSTK ID一覧",
             "items": { "type": "string", "pattern": "^STK-[0-9]{3,}$" }
           },
-          "statement": { "type": "string", "minLength": 1 },
+          "statement": {
+            "type": "string",
+            "minLength": 1,
+            "description": "検証可能で曖昧語を含まない要件文"
+          },
           "acceptance_criteria": {
             "type": "array",
             "minItems": 1,
+            "description": "要件を満たしたと判定できる受入条件の一覧",
             "items": { "type": "string", "minLength": 1 }
           },
           "verification_method": {
             "type": "string",
-            "enum": ["test", "analysis", "inspection", "demonstration"]
+            "enum": ["test", "analysis", "inspection", "demonstration"],
+            "description": "検証手法（test/analysis/inspection/demonstration）"
           },
-          "rationale": { "type": "string" }
+          "rationale": {
+            "type": "string",
+            "description": "この要件を設ける根拠・背景（任意）"
+          }
         }
       }
     },
     "out_of_scope": {
       "type": "array",
+      "description": "制約等により本スコープ外とした要求と代替案の一覧",
       "items": {
         "type": "object",
         "additionalProperties": false,
@@ -86,19 +142,30 @@
         "properties": {
           "source_ids": {
             "type": "array",
+            "description": "対象となるSTK ID一覧",
             "items": { "type": "string", "pattern": "^STK-[0-9]{3,}$" }
           },
-          "reason": { "type": "string", "minLength": 1 },
-          "alternative": { "type": "string", "minLength": 1 }
+          "reason": {
+            "type": "string",
+            "minLength": 1,
+            "description": "スコープ外とする理由"
+          },
+          "alternative": {
+            "type": "string",
+            "minLength": 1,
+            "description": "代替手段または将来対応方針"
+          }
         }
       }
     },
     "assumptions": {
       "type": "array",
+      "description": "要件定義上の前提条件の一覧",
       "items": { "type": "string", "minLength": 1 }
     },
     "open_questions": {
       "type": "array",
+      "description": "人間承認時に確認・判断が必要な未解決の疑問一覧",
       "items": { "type": "string", "minLength": 1 }
     }
   }

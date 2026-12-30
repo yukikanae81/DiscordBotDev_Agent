@@ -6,21 +6,53 @@
   "additionalProperties": false,
   "required": ["verdict", "summary", "spec_issue_suspected", "findings"],
   "properties": {
-    "verdict": { "type": "string", "enum": ["PASS", "FAIL"] },
-    "summary": { "type": "string", "minLength": 1 },
-    "spec_issue_suspected": { "type": "boolean" },
+    "verdict": {
+      "type": "string",
+      "enum": ["PASS", "FAIL"],
+      "description": "レビュー合否。blockerまたはmajorが1件でもある場合はFAILとする"
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 1,
+      "description": "レビュー結果全体の要約（1〜2文）"
+    },
+    "spec_issue_suspected": {
+      "type": "boolean",
+      "description": "上流仕様の矛盾・漏れが疑われ、人間確認が必要な場合はtrue"
+    },
     "findings": {
       "type": "array",
+      "description": "指摘事項の一覧。問題がなければ空配列",
       "items": {
         "type": "object",
         "additionalProperties": false,
         "required": ["severity", "target_id", "rule", "reason", "suggestion"],
         "properties": {
-          "severity": { "type": "string", "enum": ["blocker", "major", "minor"] },
-          "target_id": { "type": "string", "minLength": 1 },
-          "rule": { "type": "string", "minLength": 1 },
-          "reason": { "type": "string", "minLength": 1 },
-          "suggestion": { "type": "string", "minLength": 1 }
+          "severity": {
+            "type": "string",
+            "enum": ["blocker", "major", "minor"],
+            "description": "重要度（blocker:進行不可 / major:要修正 / minor:軽微な改善提案）"
+          },
+          "target_id": {
+            "type": "string",
+            "minLength": 1,
+            "description": "指摘対象のID（例: SYS-001, SRS-002, TC-003）またはファイルパス:行番号"
+          },
+          "rule": {
+            "type": "string",
+            "minLength": 1,
+            "description": "違反した観点・ルール名（短い識別名）"
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1,
+            "description": "何が問題で、どのようなリスクがあるかの根拠"
+          },
+          "suggestion": {
+            "type": "string",
+            "minLength": 1,
+            "description": "作成エージェントがそのまま修正に使える具体的な改善案"
+          }
         }
       }
     }
